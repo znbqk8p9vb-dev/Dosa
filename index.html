@@ -1,0 +1,49 @@
+let dosaWidth = 100;
+let steamY = 0;
+
+function setup() {
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(255, 245, 225); // Soft cream aesthetic background
+  
+  // 1. Draw the Plate
+  noStroke();
+  fill(220);
+  ellipse(width/2, height/2 + 20, 350, 150);
+  
+  // 2. Animate the Dosa growing
+  dosaWidth = lerp(dosaWidth, 300, 0.02); 
+  
+  // 3. The Dosa (Golden & Crispy)
+  fill(210, 150, 60); // Golden brown
+  rectMode(CENTER);
+  rect(width/2, height/2, dosaWidth, 60, 30);
+  
+  // Add some "crispy" texture spots
+  fill(180, 110, 40, 150);
+  circle(width/2 - 40, height/2 - 5, 10);
+  circle(width/2 + 60, height/2 + 10, 15);
+  
+  // 4. Cute Face (The "Kawaii" touch)
+  fill(0);
+  circle(width/2 - 15, height/2 - 5, 5); // Left eye
+  circle(width/2 + 15, height/2 - 5, 5); // Right eye
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  arc(width/2, height/2 + 5, 10, 10, 0, PI); // Smile
+  
+  // 5. Aesthetic Steam
+  drawSteam(width/2, height/2 - 40);
+}
+
+function drawSteam(x, y) {
+  noStroke();
+  fill(255, 255, 255, 150);
+  for (let i = 0; i < 3; i++) {
+    let offset = sin(frameCount * 0.05 + i) * 10;
+    circle(x - 20 + (i * 20) + offset, y - (frameCount % 50), 10);
+  }
+}
